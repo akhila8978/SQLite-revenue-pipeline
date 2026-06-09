@@ -1,45 +1,107 @@
+# 🗄️ SQLite Revenue Pipeline
 
-This project demonstrates an **ETL pipeline** using Python, Pandas, and SQLite.  
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![ETL](https://img.shields.io/badge/ETL_Pipeline-FF6B35?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Complete-brightgreen?style=flat-square)
 
-
-The pipeline performs:
-- **Extract**: Load raw CSV data
-- **Transform**: Validate schema, clean data, enforce types
-- **Load**: Save into SQLite database
-- **Query**: Run SQL analytics and export results
-- **Log**: Track pipeline execution with timestamps and row counts
+> A Python ETL pipeline that ingests raw city revenue data, transforms it using SQL aggregation logic, and loads structured outputs into a SQLite database — demonstrating core data engineering patterns in a lightweight, portable setup.
 
 ---
 
-## 🛠️ Tech Stack
-- **Python 3.9+**
-- **Pandas**
-- **SQLite3**
-- **Logging module**
+## 📌 Overview
+
+This project simulates a real-world ETL pipeline used in data engineering workflows:
+
+- **Extract** — Reads raw city revenue data from a CSV source (`data.csv`)
+- **Transform** — Aggregates revenue by city using SQL window functions and grouping logic
+- **Load** — Persists structured results into a SQLite database (`pipeline.db`) and writes output files
 
 ---
 
-1- Extract (E)
-- You start with a raw CSV file (data.csv).
-- Using Pandas, you read that file into a DataFrame (a table in Python).
-- This is the “extract” step: pulling data from a source.
-2 - Transform (T)
-- You can validate the schema (check column names and data types).
-- You can clean the data (handle missing values, enforce types).
-- This is the “transform” step: preparing data so it’s reliable.
-3 - Load (L)
-- You connect to a SQLite database (pipeline.db).
-- You load the DataFrame into a SQL table (sales).
-- This is the “load” step: moving data into a structured database.
-4- Query / Analytics
-- Once the data is in SQLite, you run SQL queries on it.
-- Example: SELECT city, SUM(revenue) FROM sales GROUP BY city;
-- This gives you insights like total revenue per city.
-5- Output
-- You print results in Python.
-- Optionally, you export results to a CSV (city_revenue.csv).
-- You also log the steps in pipeline.log for observability.
+## 🏗️ Architecture
 
+```
+data.csv (raw source)
+      │
+      ▼
+  pipeline.py  ──► Extract → Transform → Load
+      │
+      ├──► pipeline.db  (SQLite database)
+      └──► output       (aggregated results)
+```
 
+---
 
+## 📁 Project Structure
 
+```
+SQLite-revenue-pipeline/
+├── pipeline.py       # Main ETL pipeline script
+├── data.csv          # Raw city revenue data (source)
+├── pipeline.db       # SQLite database (output)
+├── output            # Aggregated results output
+└── README.md
+```
+
+---
+
+## ⚙️ How It Works
+
+**1. Extract**
+Reads raw revenue records from `data.csv` into a pandas DataFrame.
+
+**2. Transform**
+Applies SQL-based aggregation:
+- Groups revenue by city
+- Calculates total, average, and count metrics
+- Handles null values and data type casting
+
+**3. Load**
+Writes transformed data into SQLite tables and exports results to the `output` file.
+
+---
+
+## 🚀 Getting Started
+
+**Prerequisites**
+```bash
+Python 3.8+
+pip install pandas sqlite3
+```
+
+**Run the pipeline**
+```bash
+git clone https://github.com/akhila8978/SQLite-revenue-pipeline.git
+cd SQLite-revenue-pipeline
+python pipeline.py
+```
+
+**Output**
+- Aggregated results written to `pipeline.db`
+- Summary exported to `output` file
+
+---
+
+## 💡 Key Concepts Demonstrated
+
+- ETL pipeline design with Extract → Transform → Load pattern
+- SQLite database creation and table management with Python
+- CSV ingestion and data transformation using Pandas
+- SQL aggregation — GROUP BY, SUM, AVG, COUNT
+- File I/O handling for data outputs
+
+---
+
+## 🔗 Related Skills
+
+`Python` `SQL` `SQLite` `ETL Pipelines` `Pandas` `Data Transformation` `Data Aggregation`
+
+---
+
+## 👩‍💻 Author
+
+**Akhila Kurre** — Data Engineer @ TCS
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/akhila-kurre-75582a1bb/)
+[![GitHub](https://img.shields.io/badge/GitHub-akhila8978-181717?style=flat-square&logo=github)](https://github.com/akhila8978)
